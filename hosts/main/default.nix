@@ -109,6 +109,7 @@ in {
       nvidia.enable = true;
       sensors.enable = true;
       printer.enable = true;
+      zram.enable = true;
       wifi.enable = false;
     };
     services = {

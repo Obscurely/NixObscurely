@@ -69,7 +69,7 @@
     "net.ipv4.udp_wmem_min" = 8192;
     "net.ipv4.tcp_max_syn_backlog" = 8192;
     "net.ipv4.tcp_max_tw_buckets" = 2000000;
-    "vm.swappiness" = 10;
+    "vm.swappiness" = lib.mkDefault 10; # modules.hardware.zram overrides this
   };
   boot.kernelModules = ["tcp_bbr"];
 

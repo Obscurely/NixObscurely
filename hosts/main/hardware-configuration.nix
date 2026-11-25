@@ -41,7 +41,7 @@
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/523fecae-2132-4499-a4ef-12ab67df3b13"; }
+    [ { device = "/dev/disk/by-uuid/523fecae-2132-4499-a4ef-12ab67df3b13"; priority = 10; } # fallback after zram (100)
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

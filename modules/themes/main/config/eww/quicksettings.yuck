@@ -63,7 +63,7 @@
       (qs-toggle :text "VRR" :on {d.vrr}
                  :onclick "swaymsg output ${d.name} adaptive_sync ${d.vrr ? "off" : "on"}")
       (qs-toggle :text "HDR" :on {d.hdr}
-                 :onclick "setsid -f $HOME/.config/sway/hdr-set.sh ${d.hdr ? "off" : "on"}"
+                 :onclick "setsid -f $HOME/.config/sway/hdr-set.sh ${d.hdr ? "off" : "on"}")))))
 
 (defwidget qs-displays []
   (box :orientation "v" :space-evenly false :spacing 9

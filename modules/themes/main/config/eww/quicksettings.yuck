@@ -59,7 +59,10 @@
       (for s in {d.scales}
         (qs-chip :text "${s}" :active {d.scale == s}
                  :onclick "swaymsg output ${d.name} scale ${s} ; python3 $HOME/.config/eww/scripts/relayout")))
-    (box :class "qs-vrr-row" :space-evenly false :spacing 8 :halign "end" :visible {d.hdr_cap}
+        (box :class "qs-vrr-row" :space-evenly false :spacing 8 :halign "end" :visible {d.hdr_cap}
+      (box :visible {!d.hdr}
+        (qs-toggle :text "Accurate" :on {!d.stretched}
+                   :onclick "setsid -f $HOME/.config/sway/color-toggle.sh"))
       (qs-toggle :text "VRR" :on {d.vrr}
                  :onclick "swaymsg output ${d.name} adaptive_sync ${d.vrr ? "off" : "on"}")
       (qs-toggle :text "HDR" :on {d.hdr}

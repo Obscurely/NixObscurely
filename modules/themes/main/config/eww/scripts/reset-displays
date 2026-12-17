@@ -11,6 +11,9 @@ swaymsg output DP-1 mode 3840x2160@240Hz
 swaymsg output DP-1 scale 1.5
 swaymsg output DP-1 render_bit_depth 10
 swaymsg output DP-1 adaptive_sync off
+swaymsg output DP-1 adaptive_sync off
+rm -f "${XDG_RUNTIME_DIR:-/tmp}/sway-stretch-DP-1" # returns color to accurate
+"$HOME/.config/sway/hdr-set.sh" off
 "$HOME/.config/sway/hdr-set.sh" off
 
 # HDMI-A-1 — right, on

@@ -11,7 +11,7 @@ swaymsg output DP-1 mode 3840x2160@240Hz
 swaymsg output DP-1 scale 1.5
 swaymsg output DP-1 render_bit_depth 10
 swaymsg output DP-1 adaptive_sync off
-swaymsg output DP-1 hdr off
+"$HOME/.config/sway/hdr-set.sh" off
 
 # HDMI-A-1 — right, on
 bash "$H/output-toggle" HDMI-A-1 on

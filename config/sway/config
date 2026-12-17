@@ -46,11 +46,13 @@ output $mon_main {
     scale 1.5
     position 1920 0
     render_bit_depth 10
+	color_profile --device-primaries gamma22
 }
 output $mon_right {
     mode 2560x1440@144Hz
     scale 1
     position 4480 0
+	color_profile --device-primaries gamma22
 }
 
 # Wallpaper: via swaybg in `exec` (sway does NOT expand env vars in `output bg`,
@@ -243,6 +245,9 @@ bindsym $mod+comma exec bash $XDG_CONFIG_HOME/eww/scripts/qs-toggle
 ## apps
 bindsym $mod+F11 exec setsid -f bash $HOME/.config/eww/scripts/launcher-toggle   # single-tap launcher thumb -> eww app launcher
 bindsym $mod+F12 exec setsid -f bash $HOME/.config/eww/scripts/switcher-toggle   # double-tap launcher thumb -> window switcher
+
+## Color management toggle on DP-1 (accurate <-> stretched)
+bindsym $mod+F8 exec $XDG_CONFIG_HOME/sway/color-toggle.sh
 
 # clipboard history -> $mod+c (see below); $mod+v is nvim
 bindsym $alt+Tab exec setsid -f bash $HOME/.config/eww/scripts/switcher-toggle

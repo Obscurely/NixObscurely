@@ -1,17 +1,9 @@
 #!/usr/bin/env sh
-# Toggle HDR on the QD-OLED (DP-1). Vulkan renderer must be active
-# (modules.desktop.sway.hdr.enable = true, which exports WLR_RENDERER=vulkan).
-# 10-bit output is kept on permanently (render_bit_depth 10 in the sway config);
-# this only flips the HDR signal on/off. State file drives the notification.
+# Mod+F9: toggle HDR on DP-1 via hdr-set.sh (which handles the color profile).
 out=DP-1
-state="${XDG_RUNTIME_DIR:-/tmp}/sway-hdr-$out"
-
-if [ -f "$state" ]; then
-    swaymsg "output $out hdr off"
-    rm -f "$state"
-    notify-send -t 2000 "HDR off" "$out"
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+if [ "$(swaymsg -t get_outputs | jq -r ".[] | select(.name==\"$out\") | .hdr")" = true ]; then
+	"$cfg/sway/hdr-set.sh" off && notify-send -t 2000 "HDR off" "$out"
 else
-    swaymsg "output $out hdr on"
-    : > "$state"
-    notify-send -t 2000 "HDR on" "$out"
+	"$cfg/sway/hdr-set.sh" on && notify-send -t 2000 "HDR on" "$out"
 fi

@@ -138,7 +138,20 @@ in {
   #  - Scale the console font up so the greeter is legible on the 4K DP-1. The
   #    greeter comes up on the 4K nvidia-drm console, so a large font is the fix;
   #    tuigreet is a centered TUI, so it's bigger/legible but not edge-to-edge.
-  boot.kernelParams = ["video=HDMI-A-2:d"];
+  # FI27Q EDID with the "sRGB is default color space" flag cleared (byte 0x18 bit 2,
+  # checksum fixed). Gigabyte ships it set while the chromaticity table says ~95% P3,
+  # so libdisplay-info hands wlroots sRGB primaries and `color_profile --device-primaries`
+  # silently does nothing on this output. Override verified live via debugfs 2026-12-17.
+  hardware.firmware = [
+    (pkgs.runCommand "fi27q-edid" {} ''
+      mkdir -p $out/lib/firmware/edid
+      cp ${./fi27q-edid.bin} $out/lib/firmware/edid/fi27q.bin
+    '')
+  ];
+  boot.kernelParams = [
+    "video=HDMI-A-2:d"
+    "drm.edid_firmware=HDMI-A-1:edid/fi27q.bin"
+  ];
   console = {
     earlySetup = true;
     packages = [pkgs.terminus_font];

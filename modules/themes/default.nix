@@ -103,8 +103,9 @@ in {
           gtk-fallback-icon-theme=gnome
           gtk-application-prefer-dark-theme=true
           gtk-font-name=${cfg.fonts.sans.name} ${toString cfg.fonts.sans.size}
-          gtk-xft-hinting=1
-          gtk-xft-hintstyle=hintfull
+          gtk-xft-antialias=1
+          gtk-xft-hinting=0
+          gtk-xft-hintstyle=hintnone
           gtk-xft-rgba=none
           gtk-cursor-theme-size=32
         '';
@@ -121,6 +122,10 @@ in {
           gtk-application-prefer-dark-theme=true
           gtk-font-name=${cfg.fonts.sans.name} ${toString cfg.fonts.sans.size}
           gtk-cursor-theme-size=32
+          gtk-xft-antialias=1
+          gtk-xft-hinting=0
+          gtk-xft-hintstyle=hintnone
+          gtk-xft-rgba=none
         '';
         # GTK2 global theme (widget and icon theme)
         "gtk-2.0/gtkrc".text = ''
@@ -130,6 +135,10 @@ in {
             ''gtk-icon-theme-name="${cfg.gtk.iconTheme}"''}
           gtk-font-name="${cfg.fonts.sans.name} ${toString (cfg.fonts.sans.size)}"
           gtk-cursor-theme-size=32
+          gtk-xft-antialias = 1
+          gtk-xft-hinting = 0
+          gtk-xft-hintstyle = "hintnone"
+          gtk-xft-rgba = "none"
         '';
         # QT4/5 global theme
         "Trolltech.conf".text = ''
@@ -142,6 +151,19 @@ in {
       fonts.fontconfig.defaultFonts = {
         sansSerif = [cfg.fonts.sans.name];
         monospace = [cfg.fonts.mono.name];
+      };
+
+      fonts.fontconfig = {
+        antialias = true;
+        hinting = {
+          enable = true; # turned off below by style
+          style = "none";
+          autohint = false;
+        };
+        subpixel = {
+          rgba = "none";
+          lcdfilter = "none";
+        };
       };
     }
 
@@ -173,4 +195,4 @@ in {
         '';
       }))
   ]);
-}
+

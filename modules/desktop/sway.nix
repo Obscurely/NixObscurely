@@ -60,6 +60,9 @@ in {
             export MOZ_ENABLE_WAYLAND=1
             export _JAVA_AWT_WM_NONREPARENTING=1
 
+            # Font Config
+            export FREETYPE_PROPERTIES="cff:no-stem-darkening=0 autofitter:no-stem-darkening=0 type1:no-stem-darkening=0"
+
             # Cursor for Xwayland clients. The glacial volantes theme is pre-shrunk 0.875 in its
             # derivation (volantes ships only fixed native sizes that snap on a fractional scale,
             # so a baked-in downscale is the only way to a real in-between size). With that, base

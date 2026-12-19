@@ -19,6 +19,17 @@ gsettings set org.gnome.desktop.wm.preferences button-layout ':' 2>/dev/null
 gsettings set org.gnome.desktop.interface font-hinting 'none' 2>/dev/null
 gsettings set org.gnome.desktop.interface font-antialiasing 'grayscale' 2>/dev/null
 
+# eog: thumbnail column on the left, fixed width; wheel scrolls, ctrl+wheel zooms;
+# status bar, side pane (EXIF), properties details, date in the status bar.
+dconf write /org/gnome/eog/ui/image-gallery true
+dconf write /org/gnome/eog/ui/image-gallery-position "'left'"
+dconf write /org/gnome/eog/ui/image-gallery-resizable false
+dconf write /org/gnome/eog/ui/statusbar true
+dconf write /org/gnome/eog/ui/sidebar true
+dconf write /org/gnome/eog/ui/propsdialog-show-details true
+dconf write /org/gnome/eog/view/scroll-wheel-zoom false
+dconf write /org/gnome/eog/plugins/active-plugins "['statusbar-date']"
+
 # Lift the kernel's `video=HDMI-A-2:d` DRM force now that sway owns KMS (past the greeter),
 # so the 1080p (HDMI-A-2) hotplugs normally and appears in the quick-settings panel as a
 # toggleable (still-disabled) output. Boot/greeter stay protected by the force. Needs root

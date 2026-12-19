@@ -47,11 +47,10 @@ in {
       (hiPrio gpartedRoot)
       pavucontrol # audio control utility (universal)
       qbittorrent # torrent downloader utility
-      ristretto # photo viewer
+      eog # photo viewer (color managed)
       xarchiver # archive manager (GTK, Thunar-integrated)
       xfce.thunar-archive-plugin # right-click extract/create in Thunar
-	  moonlight-qt # sunshine client
-
+      moonlight-qt # sunshine client
 
       # libs
       xfce4-exo # this is for xfce shortcuts like open terminal

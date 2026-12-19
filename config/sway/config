@@ -211,6 +211,7 @@ for_window [app_id="org.kde.kdenlive"]                move container to workspac
 for_window [app_id="com.obsproject.Studio"]           move container to workspace number 6,  workspace number 6
 for_window [app_id="gimp"]                             move container to workspace number 6,  workspace number 6
 for_window [app_id="org.xfce.ristretto"]              move container to workspace number 6,  workspace number 6
+for_window [app_id="org.gnome.eog"]              move container to workspace number 6,  workspace number 6
 for_window [class="Audacity"]                          move container to workspace number 6,  workspace number 6
 for_window [class="ONLYOFFICE"]                        move container to workspace number 6,  workspace number 6
 for_window [app_id="YouTube"]                          move container to workspace number 6,  workspace number 6
